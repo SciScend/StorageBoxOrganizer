@@ -1,15 +1,12 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import Fuse from 'fuse.js';
 import { Package, Search, ChevronDown, Check } from 'lucide-react';
 import { useTranslation } from '../translations';
 import { useBackHandler } from '../native/backHandler';
+import { useBoxSearch, boxLabel } from '../hooks/useBoxSearch';
 import { getImageRefs, refsToThumbs } from '../utils/imageUtils';
 
 // "No box" is a real choice, not an absence; see BulkActionModal.
 const NO_BOX = { id: '' };
-
-/** "Коледна украса / мазе": two boxes may share a name, so the place goes with it. */
-const boxLabel = (box) => (box.location ? `${box.name} / ${box.location}` : box.name);
 
 /**
  * Which box an item is in: a field you type into to narrow the boxes, then
@@ -28,7 +25,7 @@ const boxLabel = (box) => (box.location ? `${box.name} / ${box.location}` : box.
  * something is typed.
  */
 export function BoxPicker({ value, onChange, boxes = [] }) {
-    const { t, lang } = useTranslation();
+    const { t } = useTranslation();
     const id = useId();
     const wrapRef = useRef(null);
     const toggleRef = useRef(null);
@@ -37,27 +34,20 @@ export function BoxPicker({ value, onChange, boxes = [] }) {
     const [query, setQuery] = useState('');
     const [active, setActive] = useState(0);
 
-    const collator = useMemo(() => new Intl.Collator(lang, { sensitivity: 'base', numeric: true }), [lang]);
-    const sorted = useMemo(
-        () => [...boxes].sort((a, b) => collator.compare(boxLabel(a), boxLabel(b))),
-        [boxes, collator]
-    );
-    const fuse = useMemo(() => new Fuse(boxes, { keys: ['name', 'location'], threshold: 0.3 }), [boxes]);
-
     const q = query.trim();
-    // Unsearched, "no box" leads and the boxes follow A-Я; a search keeps
-    // Fuse's relevance order, so the first row is the one Enter picks.
-    const options = useMemo(
-        () => (q ? fuse.search(q).map(r => r.item) : [NO_BOX, ...sorted]),
-        [q, fuse, sorted]
-    );
+    const results = useBoxSearch(boxes, query);
+    // Unsearched, "no box" leads the A-Я list; a search keeps relevance
+    // order, so the first row is the one Enter picks.
+    const options = useMemo(() => (q ? results : [NO_BOX, ...results]), [q, results]);
 
     const selected = boxes.find(b => b.id === value);
     const selectedLabel = selected ? boxLabel(selected) : value ? t('box.unknown') : t('box.unassignedOption');
 
     const openList = () => {
         setQuery('');
-        setActive(Math.max(0, [NO_BOX, ...sorted].findIndex(o => o.id === value)));
+        // Only ever called while closed, when the query is already empty and
+        // `options` is the full list.
+        setActive(Math.max(0, options.findIndex(o => o.id === value)));
         setOpen(true);
     };
 
