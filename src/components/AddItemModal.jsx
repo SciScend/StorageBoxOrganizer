@@ -6,6 +6,7 @@ import { FullscreenImageModal } from './FullscreenImageModal';
 import { TagInput } from './TagInput';
 import { BoxPicker } from './BoxPicker';
 import { NameInputWithMatches } from './NameInputWithMatches';
+import { boxLabel } from '../hooks/useBoxSearch';
 import { Upload, Trash2, Search, Camera, Package, X, Check } from 'lucide-react';
 import { makeDerivatives, refsToThumbs, getImageRefs } from '../utils/imageUtils';
 import { useModalDraft, clearDraft } from '../utils/draftStorage';
@@ -204,7 +205,7 @@ export function AddItemModal({ isOpen, onClose, onAdd, boxes = [], initialBoxId 
     const getBoxName = (boxId) => {
         if (!boxId) return t('box.unassigned');
         const box = boxes.find(b => b.id === boxId);
-        return box?.name || t('box.unknown');
+        return box ? boxLabel(box) : t('box.unknown');
     };
 
     return (
@@ -422,7 +423,7 @@ export function AddItemModal({ isOpen, onClose, onAdd, boxes = [], initialBoxId 
                                         )}
                                         <span className="flex-1 min-w-0">
                                             <span className="block text-sm font-medium text-content truncate">{item.name}</span>
-                                            <span className="block text-xs text-muted truncate">{getBoxName(item.boxId)}</span>
+                                            <span className="block text-xs text-muted line-clamp-2 break-words">{getBoxName(item.boxId)}</span>
                                         </span>
                                         {isSelected && <Check size={18} className="shrink-0 text-primary" />}
                                     </button>
