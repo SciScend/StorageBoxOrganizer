@@ -30,8 +30,9 @@ A clean, cloud-synced web app for cataloguing your physical storage boxes and th
 
 ## 🖥️ Live App
 
-The app is deployed on Firebase Hosting at
-<https://storageboxorganizer-42466.web.app>. Create an account with an email
+The app is deployed on Firebase Hosting at <https://boxes.sciscend.com>
+(custom domain), also reachable at
+<https://storageboxorganizer-42466.web.app>; both serve the same release. Create an account with an email
 address and a password; it can see nothing until the owner approves it (see
 [Access control](#access-control)).
 
