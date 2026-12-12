@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.23.0](https://github.com/SciScend/StorageBoxOrganizer/compare/v1.22.1...v1.23.0) (2026-12-12)
+
+
+### Features
+
+* search boxes when moving items and show each box's location ([#85](https://github.com/SciScend/StorageBoxOrganizer/issues/85)) ([f3287af](https://github.com/SciScend/StorageBoxOrganizer/commit/f3287af5015f5235edf75027075cd6a69fee8fac))
+
+
+### Bug Fixes
+
+* browser Back closes the open dialog, multi-word box search, one clear button in search fields ([#87](https://github.com/SciScend/StorageBoxOrganizer/issues/87)) ([6e363d5](https://github.com/SciScend/StorageBoxOrganizer/commit/6e363d5c3e87a2bf8d902817abcc8a78a1521d55))
+
 ## [1.22.1](https://github.com/SciScend/StorageBoxOrganizer/compare/v1.22.0...v1.22.1) (2026-11-02)
 
 
